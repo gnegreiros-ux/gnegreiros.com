@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Como construí a Agentica</title>
+<meta name="claude:search" content="Apresentação animada em português: a história da construção do design system Agentica, de maio a dezembro de 2026.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="agentica/tokens.css">
+<link rel="stylesheet" href="agentica/dark.css">
+<link rel="stylesheet" href="agentica/drawing.css">
+<link rel="stylesheet" href="deck.css">
+<script src="agentica/agtc.js" defer></script>
+<script src="agentica/drawing.js" defer></script>
+<script src="deck.js" defer></script>
+</head>
+<body data-scene="deep">
+<div id="wipe" aria-hidden="true"></div>
+<canvas id="dots" aria-hidden="true"></canvas>
+
+<main id="stage">
+
+<section class="slide" id="debut" data-scene="deep" data-form="logo" aria-label="Início">
+  <div class="cover">
+    <div class="field logo-field" role="img" aria-label="964 pontos se juntam e desenham o logotipo da Agentica."></div>
+    <div>
+      <h1>Como construí a Agentica</h1>
+      <p class="r">Um design system: peças de interface e as regras de uso, compartilhadas entre pessoas e agentes de AI.</p>
+      <p class="r small">Cada ponto é uma mudança registrada no projeto, de 18&nbsp;de&nbsp;maio a 27&nbsp;de&nbsp;dezembro de 2026. São&nbsp;964.</p>
+    </div>
+  </div>
+  <aside>Olá. Você está vendo 964 pontos: cada um é uma mudança de verdade, registrada no projeto, do primeiro dia até hoje. Eles vão nos acompanhar durante toda a apresentação. Na parte de baixo da tela, eles vão virar uma linha do tempo, e o período de que estou falando vai ficar aceso.</aside>
+</section>
+
+<section class="slide" id="rythme" data-scene="deep" data-form="weeks" data-steps="1" aria-label="O ritmo">
+  <h2>Quatro semanas para construir, seis&nbsp;meses para tornar confiável</h2>
+  <div class="chart">
+    <div class="field" role="img" aria-label="Gráfico de barras das 964 mudanças, semana a semana. As quatro primeiras semanas sobem rápido, depois o trabalho continua em ondas. A última semana de dezembro é a mais alta."></div>
+    <div class="axis" data-axis></div>
+    <div class="bracket r" data-s="1"><span></span><p><b>Em 15&nbsp;de&nbsp;junho, 16 dos 18 componentes já existiam.</b> Foram 26% das&nbsp;mudanças.</p></div>
+  </div>
+  <aside>Uma coluna, uma semana. [Próximo] Em quatro semanas, quase todas as peças estavam lá: 16 componentes de 18. Mas isso é só um pouco mais de um quarto do trabalho. O resto, quase três quartos, serviu para verificar, corrigir, abrir e simplificar. A coluna mais alta, bem à direita, é a última semana: as cores, os formulários e depois um novo site. É essa história que vou contar.</aside>
+</section>
+
+<section class="slide" id="regles" data-scene="paper" data-lit="0,1" data-steps="1" aria-label="As regras">
+  <h2>Comecei pelas regras, não&nbsp;por&nbsp;um&nbsp;botão</h2>
+  <p class="r">Em 18&nbsp;de&nbsp;maio, o projeto tem 22 arquivos e 2.207 linhas. Nenhum componente.</p>
+  <div class="quotes">
+    <blockquote class="r"><p>“Se não é um token, não é uma decisão.”</p><footer>Um token é um valor que tem um nome: uma cor, um espaço, um tamanho.</footer></blockquote>
+    <blockquote class="r" data-s="1"><p>“A palavra final é humana.”</p><footer>Os agentes de AI propõem, uma pessoa aprova.</footer></blockquote>
+  </div>
+  <aside>A gente espera que um design system comece por um botão bonito. No primeiro dia, não desenhei nada. Escrevi regras. A primeira: se um valor não tem nome, ninguém o escolheu de verdade. [Próximo] A segunda é sobre os agentes de AI: eles propõem, uma pessoa aprova. Essas duas frases estão no projeto desde o primeiro dia.</aside>
+</section>
+
+<section class="slide" id="decisions" data-scene="deep" data-lit="10,28" data-steps="2" aria-label="As decisões">
+  <div class="split">
+    <div>
+      <h2>Depois, escrevi minhas decisões</h2>
+      <p class="big"><output data-count="decisions">18</output> <span data-swap="decisions">em um só dia, 28&nbsp;de&nbsp;maio</span></p>
+      <p class="r">Uma página para cada: o&nbsp;problema, a escolha e o&nbsp;porquê.</p>
+      <p class="r small">Exemplo: o botão que exclui se chama <b>critical</b>, não <b>danger</b>. A palavra descreve o que está em jogo na ação, não a aparência dela.</p>
+    </div>
+    <div class="sheets" data-sheets role="img" aria-label="120 folhas, uma para cada decisão escrita."></div>
+  </div>
+  <aside>Em 28 de maio, escrevo 18 decisões em um dia. Cada uma cabe em uma página: qual era o problema, o que escolhi e por quê. [Próximo] Em 15 de junho, são 62. [Próximo] Hoje, 120. Essas páginas servem para as pessoas, mas também para os agentes de AI: quando um agente retoma o trabalho, ele lê por que as coisas são como são.</aside>
+</section>
+
+<section class="slide" id="tokens" data-scene="paper" data-lit="2,29" data-steps="2" aria-label="Os tokens">
+  <h2>Cada cor passa por três etapas</h2>
+  <div class="floors">
+    <div class="floor r"><h3>A paleta</h3><p>Todas as cores possíveis.</p><div class="chips" data-chips><i style="background:#008573"></i><i style="background:#0d74ce"></i><i style="background:#cb1d63"></i></div></div>
+    <div class="flow r" aria-hidden="true"><i></i></div>
+    <div class="floor role r"><h3>O papel</h3><p>“Cor da ação principal”</p><agtc-segmented id="pick" label="Cor da ação principal"></agtc-segmented></div>
+    <div class="flow r" aria-hidden="true"><i></i></div>
+    <div class="floor live r"><h3>As peças</h3>
+      <div class="pieces"><agtc-button variant="primary">Publicar</agtc-button><agtc-button variant="secondary">Cancelar</agtc-button><agtc-toggle label="Lembretes" checked></agtc-toggle><agtc-checkbox label="Já li" checked></agtc-checkbox></div></div>
+  </div>
+  <p class="r lead">Mudo uma única linha, a do papel. Todas as peças acompanham.</p>
+  <aside>Esta é a ideia mais importante do sistema. À esquerda, a paleta: todas as cores que existem. No meio, o papel: para que serve a cor. À direita, as peças. Uma peça nunca escolhe a própria cor, ela pergunta ao papel. [Próximo] Mudo o papel, ao vivo: tudo fica azul. [Próximo] Framboesa. São componentes de verdade, e só mexi em uma linha. É isso que permite trocar uma cor sem refazer tudo.</aside>
+</section>
+
+<section class="slide" id="composants" data-scene="paper" data-lit="11,17" aria-label="Os componentes">
+  <h2>Treze componentes em sete dias</h2>
+  <div class="days">
+    <div class="day r"><h3>29 de maio</h3><div class="pieces icons"><agtc-icon name="search" size="nav" label="Buscar"></agtc-icon><agtc-icon name="bell" size="nav" label="Alertas"></agtc-icon><agtc-icon name="settings" size="nav" label="Configurações"></agtc-icon><agtc-icon name="heart" size="nav" label="Favoritos"></agtc-icon></div></div>
+    <div class="day r"><h3>30 de maio</h3><div class="pieces"><agtc-button variant="primary" icon="send">Publicar</agtc-button><agtc-button variant="critical" confirm-label="Confirmar?">Excluir</agtc-button></div></div>
+    <div class="day r"><h3>31 de maio</h3><agtc-card><div class="cardin"><span><agtc-badge variant="success" icon="check">Aprovado</agtc-badge> <agtc-badge variant="brand">Novo</agtc-badge></span><agtc-input label="Nome" placeholder="Camila"></agtc-input></div></agtc-card></div>
+    <div class="day r"><h3>1º de junho</h3><div class="pieces"><agtc-toggle label="Lembretes" checked></agtc-toggle><agtc-checkbox label="Já li" checked></agtc-checkbox><agtc-radio-group name="taille" value="m" label="Tamanho"><div class="row"><agtc-radio value="s" label="Pequeno"></agtc-radio><agtc-radio value="m" label="Médio"></agtc-radio></div></agtc-radio-group></div></div>
+    <div class="day wide r"><h3>3 de junho</h3><div class="duo"><agtc-table id="tbl" caption="Peças por dia" caption-hidden></agtc-table><agtc-code-block language="html" copy-label="Copiar" copied-label="Copiado"><code>&lt;agtc-button&gt;Publicar&lt;/agtc-button&gt;</code></agtc-code-block></div></div>
+    <div class="day wide r"><h3>4 de junho</h3><div class="pieces"><agtc-banner variant="success" severity-label="Sucesso: ">Sua página está no ar.</agtc-banner><agtc-segmented id="lang" label="Idioma"></agtc-segmented><agtc-link href="#composants">Ler o guia dos componentes</agtc-link></div></div>
+  </div>
+  <aside>Com as regras e as cores no lugar, tudo acelera: treze componentes entre 29 de maio e 4 de junho. O que você vê não é uma imagem, são os componentes de verdade. Experimente o botão Excluir: ele pede confirmação antes de agir. Depois dos cinco primeiros, acrescentei uma etapa: comparar cada componente com as boas práticas de ergonomia conhecidas, inclusive os que já estavam prontos.</aside>
+</section>
+
+<section class="slide" id="accessibilite" data-scene="deep" data-lit="19,19" data-steps="1" aria-label="Acessibilidade">
+  <div class="split">
+    <div>
+      <p class="huge"><output data-count="defauts">76</output></p>
+      <h2 data-swap="defauts">problemas de acessibilidade, em 6&nbsp;de&nbsp;junho</h2>
+      <p class="r">São obstáculos para quem enxerga mal, para quem navega pelo teclado ou para quem escuta a página.</p>
+    </div>
+    <div class="cells" data-cells role="img" aria-label="76 quadrados, um por problema. Todos passam de um X para um sinal de certo."></div>
+  </div>
+  <aside>Em 6 de junho, rodo uma ferramenta automática que revisa as páginas. Resultado: 76 problemas sérios ou críticos. [Próximo] Eles são corrigidos no mesmo dia. Essa é uma das vantagens de um sistema: quando você corrige uma peça, corrige todas as páginas que a usam.</aside>
+</section>
+
+<section class="slide" id="site" data-scene="deep" data-lit="10,43;221,223" aria-label="O site">
+  <h2>O site foi meu primeiro cliente</h2>
+  <div class="flowcase" data-cover></div>
+  <p class="caption" data-caption></p>
+  <aside>Para saber se o sistema parava em pé, usei o sistema para construir o próprio site dele. Aqui está a mesma página inicial em seis datas. A primeira de todas só existia em francês. Três reformulações em junho, depois um novo site, no ar desde 27 de dezembro, construído em torno das decisões. Quando uma peça falta ou atrapalha, é no site que isso aparece primeiro. Você pode clicar em uma imagem para trazê-la para a frente.</aside>
+</section>
+
+<section class="slide" id="gardefous" data-scene="paper" data-lit="51,51" data-steps="2" aria-label="Os alarmes">
+  <h2>Dois dos meus alarmes estavam&nbsp;quebrados</h2>
+  <p class="r">Programas revisam o projeto e me avisam quando encontram um erro, como um detector de fumaça.</p>
+  <div class="alarms">
+    <article class="alarm r">
+      <h3><span>8 de julho</span> O primeiro não ligava mais</h3>
+      <div class="show" role="img" aria-label="Um erro solta fumaça embaixo de um detector desligado: ele não toca.">
+        <svg class="det off" viewBox="-6 0 36 22"><path d="M21 3a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1zM19 8l-.8 3a1.25 1.25 0 0 1-1.2 1H7a1.25 1.25 0 0 1-1.2-1L5 8"/><path class="slash" d="M1 12 23 1"/><g class="smoke"><path d="M6 21c0-2.5 2-2.5 2-5"/><path d="M11 21c0-2.5 2-2.5 2-5"/><path d="M16 21c0-2.5 2-2.5 2-5"/></g></svg><b class="err">Um erro</b>
+      </div>
+      <p class="verdict">Nenhum alerta</p>
+      <p>Estava quebrado havia 39&nbsp;dias. Descobri ao rodar o programa por minha conta.</p>
+    </article>
+    <article class="alarm r" data-s="1">
+      <h3><span>24 de setembro</span> O segundo tinha um modelo errado</h3>
+      <div class="show pair">
+        <figure><figcaption>A imagem modelo</figcaption><div class="raw">Conteúdo da prévia.<br>Conteúdo do código.<br>Conteúdo das notas.</div></figure>
+        <b class="same">=</b>
+        <figure><figcaption>A imagem do dia</figcaption><div class="raw">Conteúdo da prévia.<br>Conteúdo do código.<br>Conteúdo das notas.</div></figure>
+        <figure class="good"><figcaption>O que deveria aparecer</figcaption><agtc-tabs id="tabs" label="Exemplo"><div slot="apercu">Conteúdo da prévia.</div><div slot="code">Conteúdo do código.</div><div slot="notes">Conteúdo das notas.</div></agtc-tabs></figure>
+      </div>
+      <p class="verdict">Nenhum alerta</p>
+      <p>As abas não apareciam. O modelo tinha o mesmo defeito, então tudo parecia normal.</p>
+    </article>
+    <article class="alarm fixed r" data-s="2">
+      <h3><span>Desde setembro</span> Eu ponho os alarmes à prova</h3>
+      <div class="show" role="img" aria-label="O mesmo erro solta fumaça embaixo de um detector ligado: ele toca.">
+        <svg class="det" viewBox="-6 0 36 22"><path d="M21 3a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1zM19 8l-.8 3a1.25 1.25 0 0 1-1.2 1H7a1.25 1.25 0 0 1-1.2-1L5 8"/><g class="waves"><path d="M-1 3a4 4 0 0 0 0 5M25 3a4 4 0 0 1 0 5"/><path d="M-3.6 1a7 7 0 0 0 0 9M27.6 1a7 7 0 0 1 0 9"/></g><g class="smoke"><path d="M6 21c0-2.5 2-2.5 2-5"/><path d="M11 21c0-2.5 2-2.5 2-5"/><path d="M16 21c0-2.5 2-2.5 2-5"/></g></svg><b class="err">Um erro</b>
+      </div>
+      <p class="verdict">Erro encontrado</p>
+      <p>Testes colocam um erro de propósito. Se o alarme não tocar, fico sabendo na hora.</p>
+    </article>
+  </div>
+  <aside>Para vigiar o projeto, tenho programas que o revisam, um pouco como detectores de fumaça. Em 8 de julho, rodo um deles por minha conta, para conferir se consigo continuar sem AI. Ele não liga. Estava quebrado desde 30 de maio, e nada tinha me avisado. [Próximo] Em 24 de setembro, outra falha, mais traiçoeira. Essa verificação compara a imagem do dia com uma imagem modelo. Mas o modelo tinha sido feito quando as abas já não apareciam. Ela comparava um erro com o mesmo erro, e achava que estava tudo bem. [Próximo] Desde então, também testo meus alarmes: a gente coloca um erro de propósito, e o alarme tem que tocar. O silêncio não prova nada.</aside>
+</section>
+
+<section class="slide" id="ouverture" data-scene="deep" data-lit="53,60;115,118;223,223" aria-label="A abertura">
+  <h2>Depois, abri as portas</h2>
+  <ol class="doors">
+    <li><div class="room"><h3>10&nbsp;jul.</h3><p>O inglês vira o idioma principal.</p></div><div class="leaf" aria-hidden="true"></div></li>
+    <li><div class="room"><h3>17&nbsp;jul.</h3><p>Primeiros pacotes no npm: qualquer pessoa pode instalar a Agentica.</p></div><div class="leaf" aria-hidden="true"></div></li>
+    <li><div class="room"><h3>10&nbsp;set.</h3><p>O arquivo do Figma é gratuito para todo mundo.</p></div><div class="leaf" aria-hidden="true"></div></li>
+    <li><div class="room"><h3>11&nbsp;set.</h3><p>Licença livre, e outras AIs além do Claude: Codex, Copilot, Gemini.</p></div><div class="leaf" aria-hidden="true"></div></li>
+    <li><div class="room"><h3>12&nbsp;set.</h3><p>Versão&nbsp;1.0.</p></div><div class="leaf" aria-hidden="true"></div></li>
+    <li><div class="room"><h3>27&nbsp;dez.</h3><p>O arquivo do Figma e os pacotes são atualizados.</p></div><div class="leaf" aria-hidden="true"></div></li>
+  </ol>
+  <aside>Até ali, o projeto era principalmente para mim. A partir de julho, eu o abro. Primeiro o idioma: o inglês vira o principal. Depois o npm, o lugar onde quem desenvolve instala pacotes. Em setembro, o arquivo do Figma fica público, a licença fica livre, e outros assistentes além do Claude podem trabalhar no projeto. Em 12 de setembro: versão 1.0. E uma porta aberta pede manutenção: em 27 de dezembro, o arquivo público do Figma e os pacotes são atualizados, no mesmo dia que o site.</aside>
+</section>
+
+<section class="slide" id="retirer" data-scene="paper" data-lit="137,219" data-form="leave" data-steps="1" aria-label="Retirar">
+  <h2>Retirar também foi uma decisão</h2>
+  <ul class="gone">
+    <li class="r"><h3>2 de outubro</h3><p><s>A ferramenta paga que comparava imagens</s></p><p class="why">O plano seguinte custava cerca de 205 dólares canadenses por mês. Uma ferramenta gratuita faz o trabalho.</p></li>
+    <li class="r"><h3>13 de dezembro</h3><p><s>O gerador de design systems</s></p><p class="why">Agora ele vive em um projeto só dele.</p></li>
+    <li class="r"><h3>23 de dezembro</h3><p><s>As cores ajustadas à&nbsp;mão</s></p><p class="why">De volta aos tons exatos da paleta original, Radix.</p></li>
+  </ul>
+  <div class="box" data-box data-s="1"><b>agentica-builder</b><span>22 mudanças vão embora</span></div>
+  <aside>Mais para o fim, os maiores ganhos vêm do que eu retiro. Uma ferramenta paga, trocada por uma gratuita. Cores que eu tinha escurecido à mão, trocadas pelas originais. E o gerador, que permitia criar outros design systems. [Próximo] Olhe para baixo: as 22 mudanças ligadas a ele saem da linha do tempo e vão para o próprio projeto delas. A Agentica fica mais simples de explicar.</aside>
+</section>
+
+<section class="slide" id="couleur" data-scene="paper" data-lit="10,10" data-steps="4" aria-label="A cor">
+  <div class="split colour">
+    <div>
+      <h2>Uma&nbsp;só&nbsp;cor, cinco&nbsp;tentativas</h2>
+      <p class="when" data-when></p>
+      <p class="huge"><output data-count="ratio">4,77</output></p>
+      <p class="small" data-measure></p>
+      <div class="gauge" aria-hidden="true"><i></i><em></em></div>
+      <p class="small">É preciso pelo menos 4,5 para que quase todo mundo consiga ler.</p>
+      <p data-say aria-live="polite"></p>
+    </div>
+    <div class="use"><div class="paint" data-paint><div class="coat"></div><p>Você consegue ler esta frase sem esforço?</p></div><div class="write" data-write><p>E esta aqui, escrita na página?</p></div></div>
+  </div>
+  <aside>Uma só cor basta para contar sete meses. No começo, um azul. [Próximo] Em 30 de maio, a Agentica ganha sua cor: este verde-azulado. O documento afirmava 4,6. Na realidade, é 3,07: claro demais. [Próximo] Eu escureço. Passa sobre branco puro, mas minha página não é de um branco puro: 4,45, faltou pouco. [Próximo] No dia seguinte, escureço de novo, à mão. Passa, mas esse tom não existe em nenhuma paleta. [Próximo] Em 23 de dezembro, a solução de verdade: duas cores da paleta. Uma para pintar, outra para escrever. A medição tinha razão, o documento não.</aside>
+</section>
+
+<section class="slide" id="formulaire" data-scene="paper" data-lit="212,219" aria-label="O formulário">
+  <h2>Um formulário real achou o&nbsp;que&nbsp;meus&nbsp;testes não viam</h2>
+  <div class="split form">
+    <div>
+      <p class="r">Em 16&nbsp;de&nbsp;dezembro, monto um exemplo completo. Os campos aparecem, mas a maioria não envia nada. Uma semana depois, está resolvido.</p>
+      <form class="r" id="f">
+        <agtc-input name="prenom" label="Seu nome"></agtc-input>
+        <agtc-checkbox name="nouvelles" value="sim" label="Receber as novidades"></agtc-checkbox>
+        <agtc-toggle name="rappels" value="sim" label="Ativar os lembretes"></agtc-toggle>
+      </form>
+    </div>
+    <div class="recv r"><h3>O que o formulário recebe</h3><dl data-recv></dl><p class="small">Nada sai desta página.</p></div>
+  </div>
+  <aside>Em 16 de dezembro, monto um pequeno exemplo com Angular, como uma equipe de verdade faria. Tudo aparece. Mas, quando se envia o formulário, a maioria dos campos não envia nada. Meus testes olhavam cada peça separadamente, nunca juntas em um formulário de verdade. Isso é corrigido em 22 e 23 de dezembro. Você pode experimentar: digite um nome, marque uma caixa, e o formulário recebe mesmo o valor.</aside>
+</section>
+
+<section class="slide" id="refonte" data-scene="paper" data-lit="221,223" data-steps="2" aria-label="O novo site">
+  <h2>Nove imagens deram lugar a&nbsp;desenhos em código</h2>
+  <div class="redo">
+    <ol class="acts">
+      <li class="r"><h3>A antiga página inicial</h3><p>Nove imagens, quase 5&nbsp;MB. Algumas palavras continuavam em francês, até na página em inglês.</p><img src="img/mots-francais.jpg" width="700" height="240" alt="Parte de uma imagem da antiga página em inglês. As palavras estão em francês: Principes, Clarté, Simplicité, Décisions récentes."></li>
+      <li class="r" data-s="1"><h3>27&nbsp;de&nbsp;dezembro: a mesma cena, em código</h3><p>Ela não tem mais nenhuma palavra: serve para os dois idiomas do site.</p></li>
+      <li class="r" data-s="2"><h3>Ela segue o tema</h3><p>Claro ou escuro, conforme quem visita.</p></li>
+    </ol>
+    <div class="pane r" role="img" aria-label="Uma pessoa no centro, cercada de pastas, gráficos e telas ligados a ela por linhas. Primeiro a imagem antiga, depois a mesma cena desenhada em código, em claro e em escuro."><img src="img/accueil-avant.jpg" alt="" width="1400" height="857"><div class="drawing" data-drawing></div><div class="drawing" data-drawing data-theme="dark"></div></div>
+  </div>
+  <aside>Aqui estão os três últimos dias. Em 25 e 26 de dezembro, tomo quatro decisões. Uma fonte para as páginas que apresentam, outra para as páginas em que se trabalha. Ilustrações desenhadas em código. Cada página em claro e em escuro. E listas fechadas para os tamanhos: um canto arredondado tem 2, 4 ou 8 pixels, ou é totalmente redondo, nada entre os dois. A antiga página inicial mostrava nove imagens, quase 5 megabytes, com francês até na página em inglês. [Próximo] A mesma cena, desenhada em código. Não há mais palavras para traduzir. [Próximo] E, se quem visita prefere o escuro, o desenho acompanha. O novo site está no ar desde 27 de dezembro, com uma seção para designers e outra para quem desenvolve.</aside>
+</section>
+
+<section class="slide" id="claude" data-scene="deep" data-form="split" data-steps="1" aria-label="Com o Claude">
+  <div class="split ai">
+    <div>
+      <h2>O Claude coassinou 88% das mudanças</h2>
+      <div class="r" data-s="1">
+        <p class="lead">Não digitei cada linha. Decidi&nbsp;quais&nbsp;ficam.</p>
+        <dl class="roles"><div><dt>Eu delego</dt><dd>escrever, verificar, documentar, recomeçar.</dd></div><div><dt>Fica comigo</dt><dd>a escolha, a exceção e a aprovação antes de cada registro.</dd></div></dl>
+      </div>
+    </div>
+    <div class="discs">
+      <div class="disc main"><i class="slot" data-disc="1"></i><p><b>851</b> coassinadas pelo Claude</p></div>
+      <div class="disc"><i class="slot" data-disc="0"></i><p><b>57</b> só por mim</p></div>
+      <div class="disc"><i class="slot" data-disc="2"></i><p><b>46</b> assinadas pelo Claude</p></div>
+      <div class="disc"><i class="slot" data-disc="3"></i><p><b>10</b> por um robô</p></div>
+    </div>
+  </div>
+  <aside>Vamos falar com franqueza. Das 964 mudanças, 851 levam a coassinatura do Claude: 88%. Outras 46 são assinadas diretamente pelo Claude, 57 só por mim, 10 por um robô. [Próximo] Isso não quer dizer que a AI construiu a Agentica sozinha. Ela escreve, verifica, recomeça. Eu escolho, resolvo as exceções, e nada é registrado sem a minha aprovação. É a regra do primeiro dia: a palavra final é humana. E é por isso que as decisões escritas contam tanto.</aside>
+</section>
+
+<section class="slide" id="lecons" data-scene="paper" data-lit="0,223" aria-label="As lições">
+  <h2>O que aprendi com isso</h2>
+  <ul class="lessons">
+    <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg><div><h3>Decidir primeiro economiza tempo depois.</h3><p>Em 15&nbsp;de&nbsp;junho: 62 decisões, 16&nbsp;componentes.</p></div></li>
+    <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><div><h3>É preciso morar na própria casa.</h3><p>O site é feito com a Agentica: convivo com os&nbsp;defeitos dela.</p></div></li>
+    <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><div><h3>Um controle também se verifica.</h3><p>Dois alarmes estavam quebrados e nada me&nbsp;avisou.</p></div></li>
+    <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16h6M7.5 4.27l9 5.15M3.29 7 12 12l8.71-5M12 22V12"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/></svg><div><h3>Retirar é uma decisão.</h3><p>Uma ferramenta, um gerador e algumas cores&nbsp;saíram.</p></div></li>
+  </ul>
+  <aside>Se for para guardar só quatro ideias. Um: decidir primeiro, por escrito, economiza tempo depois. Dois: use o que você constrói. Três: um controle que sempre diz sim não controla nada, então teste-o. Quatro: retirar alguma coisa é uma escolha tão importante quanto acrescentar.</aside>
+</section>
+
+<section class="slide" id="fin" data-scene="deep" data-form="final" aria-label="Fim">
+  <div class="end">
+    <div class="wordmark"><div class="field"></div><img src="img/logo.svg" alt="Agentica" width="950" height="198"></div>
+    <h2>964 mudanças depois</h2>
+    <p class="r">18 componentes, 120 decisões escritas, 2&nbsp;pacotes para instalar.</p>
+    <p class="r"><a href="https://agentica.design" target="_blank" rel="noopener">agentica.design</a></p>
+  </div>
+  <aside>Os 964 pontos do começo desenharam alguma coisa. 18 componentes, 120 decisões, dois pacotes que qualquer pessoa pode instalar. Tudo é público em agentica.design. Obrigado, e fico à disposição para perguntas.</aside>
+</section>
+
+</main>
+
+<footer id="foot">
+  <div id="strip" aria-hidden="true"></div>
+  <div class="axis" id="stripaxis" data-axis aria-hidden="true"></div>
+  <nav aria-label="Slides da apresentação">
+    <p id="count" aria-live="polite"></p>
+    <button type="button" id="bnotes" aria-expanded="false" aria-controls="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM13 8H7M17 12H7"/></svg><span>Notas</span></button>
+    <button type="button" id="bfull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>Tela cheia</span></button>
+    <button type="button" id="bfirst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 18-6-6 6-6M7 6v12"/></svg><span>Início</span></button>
+    <button type="button" id="bprev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Anterior</span></button>
+    <button type="button" id="bnext" class="main"><span>Próximo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  </nav>
+</footer>
+<aside id="notes" hidden aria-label="Notas de quem apresenta"><h2>Notas</h2><p id="notetext"></p></aside>
+</body>
+</html>

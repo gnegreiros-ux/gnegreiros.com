@@ -1,0 +1,45 @@
+/* ── Drawings (ADR-118) ──
+   drawings.js writes the SVG. Its place is kept, so nothing moves when it arrives. */
+.drawing{
+  display:block;width:100%;aspect-ratio:var(--ratio);margin:0;
+  --p1:var(--agtc-semantic-color-illustration-volume-base-top);--p2:var(--agtc-semantic-color-illustration-volume-base-left);
+  --p3:var(--agtc-semantic-color-illustration-volume-base-right);--pe:var(--agtc-semantic-color-illustration-volume-base-edge);
+  --s1:var(--agtc-semantic-color-illustration-volume-brand-top);--s2:var(--agtc-semantic-color-illustration-volume-brand-left);
+  --s3:var(--agtc-semantic-color-illustration-volume-brand-right);--se:var(--agtc-semantic-color-illustration-volume-brand-edge);
+  --c1:var(--agtc-semantic-color-illustration-volume-accent-top);--c2:var(--agtc-semantic-color-illustration-volume-accent-left);
+  --c3:var(--agtc-semantic-color-illustration-volume-accent-right);--ce:var(--agtc-semantic-color-illustration-volume-accent-edge);
+  --g1:var(--agtc-semantic-color-illustration-volume-neutral-top);--g2:var(--agtc-semantic-color-illustration-volume-neutral-left);
+  --g3:var(--agtc-semantic-color-illustration-volume-neutral-right);--ge:var(--agtc-semantic-color-illustration-volume-neutral-edge);
+  --w1:var(--agtc-semantic-color-illustration-volume-paper-top);--w2:var(--agtc-semantic-color-illustration-volume-paper-left);
+  --w3:var(--agtc-semantic-color-illustration-volume-paper-right);--we:var(--agtc-semantic-color-illustration-volume-paper-edge);
+  --q1:var(--agtc-semantic-color-background-surface);--q2:var(--q1);--q3:var(--q1);--qe:var(--agtc-semantic-color-border-control);
+  --z1:var(--agtc-semantic-color-background-page);--z2:var(--agtc-semantic-color-border-default);--z3:var(--agtc-semantic-color-border-strong);--ze:var(--z3);
+  --thread:var(--agtc-semantic-color-illustration-brand);--thread-accent:var(--agtc-semantic-color-illustration-accent);
+  --l:var(--pe);--ic:var(--agtc-semantic-color-illustration-icon);--on:var(--agtc-semantic-color-illustration-icon-on-brand);
+}
+.drawing svg{display:block;width:100%;height:100%;overflow:visible}
+.drawing :is(path,circle,rect,line,polyline,ellipse,polygon){vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* Materials: p base, s brand, c accent, g neutral, w paper, q screen, z ground. 1 is the top face, e the edge. */
+.drawing .p1{fill:var(--p1);stroke:var(--pe)}.drawing .pe{stroke:var(--pe)}
+.drawing .s1{fill:var(--s1);stroke:var(--se)}.drawing .se{stroke:var(--se)}
+.drawing .c1{fill:var(--c1);stroke:var(--ce)}.drawing .ce{stroke:var(--ce)}
+.drawing .g1{fill:var(--g1);stroke:var(--ge)}.drawing .ge{stroke:var(--ge)}
+.drawing .q1{fill:var(--q1);stroke:var(--qe)}.drawing .qe{stroke:var(--qe)}
+.drawing .w1{fill:var(--w1);stroke:var(--we)}.drawing .we{stroke:var(--we)}
+.drawing .z1{fill:var(--z1);stroke:var(--ze)}.drawing .ze{stroke:var(--ze)}
+/* Threads (t), dots on a thread (o), roots (r), lines on a face (l, m, k) */
+.drawing .t{stroke:var(--thread)}.drawing .t1{stroke:var(--ic)}.drawing .t2{stroke:var(--l)}.drawing .tc{stroke:var(--thread-accent)}
+.drawing .o{stroke:var(--thread);stroke-width:1.6}.drawing .o1{stroke-width:2.4}.drawing .o2{stroke:var(--se);stroke-width:3.2}
+.drawing .oc{stroke:var(--thread-accent);stroke-width:1.8}.drawing .oc.o2{stroke-width:3}.drawing .oz{stroke:var(--ze);stroke-width:1.4}
+.drawing .r{stroke:var(--ic);stroke-width:1}.drawing .r1{stroke:var(--thread);stroke-width:2}.drawing .r2{stroke:var(--l)}
+.drawing .l{stroke:var(--l);stroke-width:1.5}.drawing .m{stroke:var(--ic);stroke-width:1.8}.drawing .k{stroke:var(--thread-accent);stroke-width:1.8}.drawing .wl{stroke:var(--we)}
+.drawing .b{fill:var(--s2)}.drawing .b2{fill:var(--p3)}.drawing .k2{fill:var(--thread-accent)}
+/* Icons: on a base face (i), on a brand face (on), refused (red), linked (net) */
+.drawing .i *{stroke:var(--ic);stroke-width:1.6}.drawing .on *{stroke:var(--on);stroke-width:2.2}
+.drawing .red *{stroke:var(--agtc-semantic-color-brand-accent-text);stroke-width:2.4}.drawing .net *{stroke:var(--ic);stroke-width:2.4}
+.drawing .ps circle{fill:var(--p3)}.drawing .ss circle{fill:var(--s3)}
+.drawing .pf circle{fill:var(--p1);stroke:var(--ic);stroke-width:1.4}.drawing .sf circle{fill:var(--s2);stroke:var(--se)}
+/* A person: the outline goes under the edges, then the face covers it. */
+.drawing .ar{stroke-width:2.2}.drawing .tr{fill:var(--c);stroke:var(--c);stroke-width:.5}
+.drawing .fk{fill:var(--thread-accent)}.drawing .fk2{fill:var(--c1)}.drawing .f{fill:var(--s2)}.drawing .f1{fill:var(--s1)}.drawing .f2{fill:var(--ic)}
+
