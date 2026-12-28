@@ -1,16 +1,20 @@
 ---
 import { Laptop, Presentation } from '@lucide/astro';
 import BrandIcon from './icons/BrandIcon.astro';
+import ShareLinks from './ShareLinks.astro';
+import StoryVideo from './StoryVideo.astro';
 import type { AgenticaCopy, AgenticaStats } from '../content/copy/agentica';
+import type { Locale } from '../i18n/ui';
 
 interface Props {
 	heroTitle: string;
 	heroSubtitle?: string;
 	copy: AgenticaCopy;
 	stats: AgenticaStats;
+	lang: Locale;
 }
 
-const { heroTitle, heroSubtitle, copy, stats } = Astro.props;
+const { heroTitle, heroSubtitle, copy, stats, lang } = Astro.props;
 const results = copy.results(stats);
 ---
 
@@ -29,26 +33,9 @@ const results = copy.results(stats);
 	<section class="section story-section" aria-labelledby="story-title">
 		<h2 class="section__title" id="story-title">{copy.story.title}</h2>
 		<p class="section__body">{copy.story.body}</p>
-		<video
-			class="story__video"
-			controls
-			playsinline
-			preload="metadata"
-			width="1920"
-			height="1080"
-			poster={copy.story.poster}
-			aria-label={copy.story.videoLabel}
-			aria-details="story-transcript"
-		>
-			<source src={copy.story.videoSrc} type="video/mp4" />
-			<a href={copy.story.videoSrc}>{copy.story.videoLabel}</a>
-		</video>
-		<details class="story__transcript" id="story-transcript">
-			<summary>{copy.story.transcriptTitle}</summary>
-			{copy.story.transcript.map((scene) => (
-				<p><strong>{scene.title}</strong> {scene.text}</p>
-			))}
-		</details>
+		<StoryVideo story={copy.story}>
+			<ShareLinks kind="video" path={copy.story.videoPageHref} lang={lang} />
+		</StoryVideo>
 		<p class="section__body story__presentation">{copy.story.presentationBody}</p>
 		<div class="results__links">
 			<a class="results__link" href={copy.story.presentationHref} target="_blank" rel="noopener">
@@ -56,6 +43,7 @@ const results = copy.results(stats);
 				{copy.story.presentationLabel}
 			</a>
 		</div>
+		<ShareLinks kind="presentation" path={copy.story.presentationHref} lang={lang} />
 	</section>
 )}
 
@@ -193,39 +181,6 @@ const results = copy.results(stats);
 
 	.section__body:last-of-type {
 		margin-bottom: 0;
-	}
-
-	.story__video {
-		display: block;
-		width: 100%;
-		max-width: 60rem;
-		height: auto;
-		aspect-ratio: 16 / 9;
-		margin-top: 2.5rem;
-		border-radius: var(--radius);
-		background: var(--color-text-primary);
-	}
-
-	.story__transcript {
-		max-width: var(--measure);
-		margin-top: 1.25rem;
-		font-size: var(--text-small);
-		line-height: 1.6;
-		color: var(--color-text-secondary);
-	}
-
-	.story__transcript summary {
-		width: fit-content;
-		cursor: pointer;
-	}
-
-	.story__transcript p {
-		margin: 0.75rem 0 0;
-	}
-
-	.story__transcript strong {
-		font-weight: 500;
-		color: var(--color-text-primary);
 	}
 
 	.story__presentation {

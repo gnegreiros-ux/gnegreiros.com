@@ -1,0 +1,10 @@
+---
+import AgenticaVideoPage from '../../../components/AgenticaVideoPage.astro';
+import type { Locale } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+	return [{ params: { locale: 'fr' } }, { params: { locale: 'pt-br' } }];
+}
+---
+
+<AgenticaVideoPage locale={Astro.params.locale as Locale} />

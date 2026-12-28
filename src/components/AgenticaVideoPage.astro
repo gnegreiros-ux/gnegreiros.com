@@ -1,0 +1,83 @@
+---
+import { ArrowLeft, Presentation } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareLinks from './ShareLinks.astro';
+import StoryVideo from './StoryVideo.astro';
+import { getAgenticaCopy } from '../content/copy/agentica';
+import { getLocalizedPath } from '../i18n/routes';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { copy, contentLang } = getAgenticaCopy(locale);
+const story = copy.story!;
+---
+
+<BaseLayout
+	title={story.videoPageTitle}
+	description={story.body}
+	lang={contentLang}
+	routeLocale={locale}
+	slug="agentica/video"
+	shareCard={{ title: story.videoPageTitle, image: story.shareImage, imageAlt: story.shareImageAlt }}
+>
+	<section class="video-page">
+		<h1 class="video-page__title">{story.title}</h1>
+		<p class="video-page__body">{story.body}</p>
+		<StoryVideo story={story}>
+			<ShareLinks kind="video" path={story.videoPageHref} lang={contentLang} />
+		</StoryVideo>
+		<div class="video-page__links">
+			<a class="video-page__link" href={story.presentationHref} target="_blank" rel="noopener">
+				<Presentation size={16} stroke-width={1.5} aria-hidden="true" />
+				{story.presentationLabel}
+			</a>
+			<a class="video-page__link" href={getLocalizedPath(locale, 'agentica')}>
+				<ArrowLeft size={16} stroke-width={1.5} aria-hidden="true" />
+				{story.aboutLabel}
+			</a>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.video-page {
+		max-width: var(--content-max);
+		margin: 0 auto;
+		padding: 4rem 1.5rem var(--space-section);
+	}
+
+	.video-page__title {
+		margin: 0 0 1rem;
+		font-family: var(--font-serif);
+		font-size: var(--text-h1);
+		line-height: 1.1;
+		color: var(--color-text-primary);
+	}
+
+	.video-page__body {
+		margin: 0;
+		max-width: var(--measure);
+		color: var(--color-text-secondary);
+	}
+
+	.video-page__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem 2rem;
+		margin-top: 2.5rem;
+	}
+
+	.video-page__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: var(--text-small);
+		font-weight: 500;
+		text-decoration: none;
+		color: var(--color-accent);
+	}
+</style>

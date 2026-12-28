@@ -22,6 +22,12 @@ export interface AgenticaStory {
 	presentationBody: string;
 	presentationLabel: string;
 	presentationHref: string;
+	/** Page that holds only the video: the link to share. */
+	videoPageTitle: string;
+	videoPageHref: string;
+	shareImage: string;
+	shareImageAlt: string;
+	aboutLabel: string;
 }
 
 export interface AgenticaCopy {
@@ -78,6 +84,11 @@ const agenticaCopy: Partial<Record<Locale, AgenticaCopy>> = {
 			presentationBody: 'The animated presentation tells the same story in more detail, in 17 slides, with real components you can try.',
 			presentationLabel: 'Open the presentation (new tab)',
 			presentationHref: '/agentica/presentation/',
+			videoPageTitle: 'How I built Agentica (video, 1 min 55 s)',
+			videoPageHref: '/agentica/video/',
+			shareImage: '/agentica/share-video.jpg',
+			shareImageAlt: 'The Agentica logo made of dots, next to the title “How I built Agentica”.',
+			aboutLabel: 'Read about the Agentica project',
 		},
 		governanceTitle: 'Decisions & governance',
 		governanceBody1:
@@ -136,6 +147,11 @@ const agenticaCopy: Partial<Record<Locale, AgenticaCopy>> = {
 			presentationBody: 'La présentation animée raconte la même histoire plus en détail, en 17 diapositives, avec de vrais composants à essayer.',
 			presentationLabel: 'Ouvrir la présentation (nouvel onglet)',
 			presentationHref: '/fr/agentica/presentation/',
+			videoPageTitle: "Comment j'ai construit Agentica (vidéo, 1 min 55 s)",
+			videoPageHref: '/fr/agentica/video/',
+			shareImage: '/fr/agentica/share-video.jpg',
+			shareImageAlt: "Le logo d'Agentica dessiné avec des points, à côté du titre «\u00a0Comment j'ai construit Agentica\u00a0».",
+			aboutLabel: 'En savoir plus sur le projet Agentica',
 		},
 		governanceTitle: 'Décisions et gouvernance',
 		governanceBody1:
@@ -194,6 +210,11 @@ const agenticaCopy: Partial<Record<Locale, AgenticaCopy>> = {
 			presentationBody: 'A apresentação animada conta a mesma história com mais detalhes, em 17 slides, com componentes de verdade para experimentar.',
 			presentationLabel: 'Abrir a apresentação (nova aba)',
 			presentationHref: '/pt-br/agentica/presentation/',
+			videoPageTitle: 'Como construí a Agentica (vídeo, 1 min 55 s)',
+			videoPageHref: '/pt-br/agentica/video/',
+			shareImage: '/pt-br/agentica/share-video.jpg',
+			shareImageAlt: 'O logo da Agentica desenhado com pontos, ao lado do título “Como construí a Agentica”.',
+			aboutLabel: 'Saiba mais sobre o projeto Agentica',
 		},
 		governanceTitle: 'Decisões e governança',
 		governanceBody1:

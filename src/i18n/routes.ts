@@ -16,7 +16,10 @@ export const SLUGS = [
 
 export type Slug = (typeof SLUGS)[number];
 
-export function getLocalizedPath(locale: Locale, slug: Slug): string {
+/** Pages under a slug: they have their own route files, not a `[slug]` entry. */
+export type SubPage = 'agentica/video';
+
+export function getLocalizedPath(locale: Locale, slug: Slug | SubPage): string {
 	const prefix = locale === defaultLang ? '' : `/${locale}`;
 	if (slug === 'home') return prefix === '' ? '/' : prefix;
 	return `${prefix}/${slug}`;

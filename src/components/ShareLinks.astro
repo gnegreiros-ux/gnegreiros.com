@@ -1,0 +1,96 @@
+---
+import { Share2 } from '@lucide/astro';
+import { useTranslations } from '../i18n/utils';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+	kind: 'video' | 'presentation';
+	/** Path of the shared page, from the site root, with the final slash. */
+	path: string;
+	lang: Locale;
+}
+
+const { kind, path, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{/* One quiet button that copies the address. Hidden without JavaScript, where it could do nothing. */}
+<div
+	class="share"
+	data-share={new URL(path, Astro.site).href}
+	data-copied={t('share.copied')}
+	data-failed={t('share.failed')}
+>
+	<button class="share__button" type="button" hidden>
+		<Share2 size={16} stroke-width={1.5} aria-hidden="true" />
+		{t(`share.${kind}`)}
+	</button>
+	<span class="share__status" role="status"></span>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('[data-share]')) {
+		const { share: url = '', copied = '', failed = '' } = root.dataset;
+		const button = root.querySelector('button')!;
+		const status = root.querySelector<HTMLElement>('[role="status"]')!;
+		let timer = 0;
+		let last = '';
+
+		button.hidden = false;
+		button.addEventListener('click', async () => {
+			window.clearTimeout(timer);
+			status.textContent = '';
+			let ok = true;
+			try {
+				await navigator.clipboard.writeText(url);
+			} catch {
+				ok = false;
+			}
+			let message = ok ? copied : `${failed} ${url}`;
+			// VoiceOver skips a message identical to the one before it.
+			if (message === last) message += '\u00a0';
+			last = message;
+			requestAnimationFrame(() => (status.textContent = message));
+			// On failure the address stays on screen, to be selected by hand.
+			if (ok) timer = window.setTimeout(() => (status.textContent = ''), 4000);
+		});
+	}
+</script>
+
+<style>
+	.share {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 1rem;
+		margin-top: 0.5rem;
+		font-size: var(--text-small);
+	}
+
+	.share__button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 2.75rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		color: var(--color-text-secondary);
+		cursor: pointer;
+	}
+
+	.share__button[hidden] {
+		display: none;
+	}
+
+	.share__button:hover {
+		color: var(--color-text-primary);
+		text-decoration: underline;
+	}
+
+	.share__status {
+		overflow-wrap: anywhere;
+		color: var(--color-text-primary);
+	}
+</style>

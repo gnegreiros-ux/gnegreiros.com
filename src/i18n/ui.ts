@@ -28,6 +28,10 @@ export const ui = {
 			'This site uses Google Analytics to understand how it’s used. No tracking cookies until you accept.',
 		'consent.accept': 'Accept',
 		'consent.refuse': 'Refuse',
+		'share.video': 'Share the video',
+		'share.presentation': 'Share the presentation',
+		'share.copied': 'Link copied',
+		'share.failed': 'The copy did not work. Here is the link:',
 	},
 	fr: {
 		'nav.approach': 'Approche',
@@ -43,6 +47,10 @@ export const ui = {
 			'Ce site utilise Google Analytics pour comprendre son utilisation. Aucun cookie de suivi tant que vous n’avez pas accepté.',
 		'consent.accept': 'Accepter',
 		'consent.refuse': 'Refuser',
+		'share.video': 'Partager la vidéo',
+		'share.presentation': 'Partager la présentation',
+		'share.copied': 'Lien copié',
+		'share.failed': "La copie n'a pas marché. Voici le lien\u00a0:",
 	},
 	'pt-br': {
 		'nav.approach': 'Abordagem',
@@ -58,6 +66,10 @@ export const ui = {
 			'Este site usa o Google Analytics para entender como é utilizado. Nenhum cookie de rastreamento até que você aceite.',
 		'consent.accept': 'Aceitar',
 		'consent.refuse': 'Recusar',
+		'share.video': 'Compartilhar o vídeo',
+		'share.presentation': 'Compartilhar a apresentação',
+		'share.copied': 'Link copiado',
+		'share.failed': 'A cópia não funcionou. Aqui está o link:',
 	},
 } as const satisfies Record<Locale, Partial<Record<string, string>>>;
 

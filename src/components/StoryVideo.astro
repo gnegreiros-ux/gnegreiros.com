@@ -1,0 +1,66 @@
+---
+import type { AgenticaStory } from '../content/copy/agentica';
+
+interface Props {
+	story: AgenticaStory;
+}
+
+const { story } = Astro.props;
+---
+
+<video
+	class="story__video"
+	controls
+	playsinline
+	preload="metadata"
+	width="1920"
+	height="1080"
+	poster={story.poster}
+	aria-label={story.videoLabel}
+	aria-details="story-transcript"
+>
+	<source src={story.videoSrc} type="video/mp4" />
+	<a href={story.videoSrc}>{story.videoLabel}</a>
+</video>
+<slot />
+<details class="story__transcript" id="story-transcript">
+	<summary>{story.transcriptTitle}</summary>
+	{story.transcript.map((scene) => (
+		<p><strong>{scene.title}</strong> {scene.text}</p>
+	))}
+</details>
+
+<style>
+	.story__video {
+		display: block;
+		width: 100%;
+		max-width: 60rem;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		margin-top: 2.5rem;
+		border-radius: var(--radius);
+		background: var(--color-text-primary);
+	}
+
+	.story__transcript {
+		max-width: var(--measure);
+		margin-top: 1.25rem;
+		font-size: var(--text-small);
+		line-height: 1.6;
+		color: var(--color-text-secondary);
+	}
+
+	.story__transcript summary {
+		width: fit-content;
+		cursor: pointer;
+	}
+
+	.story__transcript p {
+		margin: 0.75rem 0 0;
+	}
+
+	.story__transcript strong {
+		font-weight: 500;
+		color: var(--color-text-primary);
+	}
+</style>
