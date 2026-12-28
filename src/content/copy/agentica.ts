@@ -23,7 +23,7 @@ export interface AgenticaCopy {
 
 const resultLinks: AgenticaCopy['resultLinks'] = [
 	{ label: 'GitHub', href: 'https://github.com/gnegreiros-ux/agentica-design-system', icon: 'github' },
-	{ label: 'Storybook', href: 'https://main--6a1c1e665ec5fe8fc0540983.chromatic.com/', icon: 'storybook' },
+	{ label: 'Storybook', href: 'https://agentica.design/storybook/', icon: 'storybook' },
 ];
 
 const agenticaCopy: Partial<Record<Locale, AgenticaCopy>> = {
@@ -54,7 +54,7 @@ const agenticaCopy: Partial<Record<Locale, AgenticaCopy>> = {
 			'Automated quality gates for accessibility (WCAG 2.1), visual regression, documentation, and token consistency',
 		],
 		resultLinks: [
-			{ label: 'Live site', href: 'https://designsystem.gnegreiros.com', icon: 'laptop' },
+			{ label: 'Live site', href: 'https://agentica.design', icon: 'laptop' },
 			...resultLinks,
 		],
 	},
@@ -85,7 +85,7 @@ const agenticaCopy: Partial<Record<Locale, AgenticaCopy>> = {
 			"Portes de qualité automatisées pour l'accessibilité (WCAG 2.1), la régression visuelle, la documentation et la cohérence des tokens",
 		],
 		resultLinks: [
-			{ label: 'Site en ligne', href: 'https://designsystem.gnegreiros.com', icon: 'laptop' },
+			{ label: 'Site en ligne', href: 'https://agentica.design', icon: 'laptop' },
 			...resultLinks,
 		],
 	},
@@ -116,7 +116,7 @@ const agenticaCopy: Partial<Record<Locale, AgenticaCopy>> = {
 			'Portões de qualidade automatizados para acessibilidade (WCAG 2.1), regressão visual, documentação e consistência de tokens',
 		],
 		resultLinks: [
-			{ label: 'Site ao vivo', href: 'https://designsystem.gnegreiros.com', icon: 'laptop' },
+			{ label: 'Site ao vivo', href: 'https://agentica.design', icon: 'laptop' },
 			...resultLinks,
 		],
 	},
