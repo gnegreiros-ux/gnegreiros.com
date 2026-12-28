@@ -4,13 +4,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AgenticaSections from '../components/AgenticaSections.astro';
 import { getAgenticaCopy } from '../content/copy/agentica';
 import stats from '../data/agentica-stats.json';
+import { fillStats } from '../data/fill-stats';
 
 const entry = await getEntry('pages', 'en/agentica');
 if (!entry) throw new Error('Missing content entry: en/agentica');
 const { copy } = getAgenticaCopy('en');
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description} lang="en" slug="agentica">
+<BaseLayout title={entry.data.title} description={fillStats(entry.data.description)} lang="en" slug="agentica">
 	<AgenticaSections
 		heroTitle={entry.data.heroTitle}
 		heroSubtitle={entry.data.heroSubtitle}

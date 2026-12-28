@@ -1,6 +1,6 @@
 ---
 title: 'Agentica, A Design System Built on Decision Governance'
-description: '800+ tokens, 70+ versioned ADRs, zero vendor lock-in. A personal design system proving that decisions can survive the tools that made them.'
+description: '{tokenCount}+ tokens, {adrCount}+ versioned ADRs, zero vendor lock-in. A personal design system proving that decisions can survive the tools that made them.'
 heroTitle: 'Agentica, the decision system for humans and AI agents'
 heroSubtitle: "A personal design system built to prove a thesis: design decisions should survive the tools, the frameworks, and the people who made them. Zero vendor lock-in."
 ---
