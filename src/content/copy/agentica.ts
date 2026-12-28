@@ -6,9 +6,28 @@ export interface AgenticaStats {
 	componentCount: number;
 }
 
+// The film and the animated presentation of how Agentica was built. The film is
+// on the same Cloudflare R2 bucket as the Gaspésie album (OVH's 1GB quota
+// can't hold video, see scripts/deploy-sftp.mjs); the presentation is a
+// self-contained folder in public/, served as is.
+export interface AgenticaStory {
+	title: string;
+	body: string;
+	videoSrc: string;
+	poster: string;
+	videoLabel: string;
+	transcriptTitle: string;
+	/** Everything written on screen in the film, in order. */
+	transcript: { title: string; text: string }[];
+	presentationBody: string;
+	presentationLabel: string;
+	presentationHref: string;
+}
+
 export interface AgenticaCopy {
 	contextTitle: string;
 	contextBody: string;
+	story?: AgenticaStory;
 	governanceTitle: string;
 	governanceBody1: string;
 	governanceBody2: string;
@@ -21,6 +40,8 @@ export interface AgenticaCopy {
 	resultLinks: { label: string; href: string; icon: 'laptop' | 'github' | 'storybook' }[];
 }
 
+const VIDEO_BASE = 'https://pub-1b342c9179634a29bbdc1651f012b9af.r2.dev/agentica';
+
 const resultLinks: AgenticaCopy['resultLinks'] = [
 	{ label: 'GitHub', href: 'https://github.com/gnegreiros-ux/agentica-design-system', icon: 'github' },
 	{ label: 'Storybook', href: 'https://agentica.design/storybook/', icon: 'storybook' },
@@ -31,6 +52,33 @@ const agenticaCopy: Partial<Record<Locale, AgenticaCopy>> = {
 		contextTitle: 'Context / problem',
 		contextBody:
 			"Most design systems document what was built. Few preserve why. Teams lose decisions in Figma comments, Slack threads, and tribal knowledge, so the same debates repeat, documentation drifts out of date, and the system becomes dependent on the one person who remembers the reasoning. I built Agentica to test whether that problem is solvable, not for a client, but as proof of a governance model I believe enterprise design systems are missing.",
+		story: {
+			title: 'How I built Agentica',
+			body: 'The story in under two minutes, from the first rules, written in May 2026, to the new site in December. There is no voice: everything is written on screen, with music.',
+			videoSrc: `${VIDEO_BASE}/how-i-built-agentica-en.mp4`,
+			poster: '/agentica/video-poster.webp',
+			videoLabel: 'Video: How I built Agentica (1 min 55 s, music, no voice)',
+			transcriptTitle: 'Read the text of the video',
+			transcript: [
+				{ title: 'How I built Agentica.', text: 'A design system: interface pieces and their rules, for people and AI agents.' },
+				{ title: 'Four weeks to build, six months to make it reliable.', text: 'A chart from May to December. One dot: one saved change. One column: one week. By June 15, 16 of the 18 components existed, with 26% of the changes.' },
+				{ title: 'I started with rules.', text: '“If it\'s not a token, it\'s not a decision.” A token: a value with a name. “The human has the final word.” AI agents propose, a person approves.' },
+				{ title: 'Then I wrote down my decisions.', text: '18 in one day, May 28. 62 by June 15. 120 today. One page per decision: the problem, the choice, and why.' },
+				{ title: 'Every color goes through three steps.', text: 'The palette: all the possible colors. The role: “color of the main action”. The pieces: buttons, a switch, a checkbox. I change a single line, the one for the role. All the pieces follow: they turn from teal to blue, then to raspberry.' },
+				{ title: 'Thirteen components in seven days.', text: 'From May 29 to June 4: icons, buttons, badges, a text field, a switch, a table, a message, a link.' },
+				{ title: '76 accessibility problems, on June 6.', text: 'Obstacles for people who have low vision or who get around with a keyboard. 0 accessibility problems, the same day.' },
+				{ title: 'The site was my first client.', text: 'Its home page at six dates. May 28, the first site, in blue and in French. May 31, the Agentica name and its colors. June 12, 20 and 30, three redesigns, the last one with a dark mode. December 27, the new site, built around the decisions.' },
+				{ title: 'One of my alarms was broken.', text: 'A program goes over the project and warns me when it finds an error. July 8, nobody knew: the check had not run for 39 days. Since September, I test my alarms too: an error is slipped in on purpose, and the alarm must ring.' },
+				{ title: 'Then I opened the doors.', text: 'July 10, English becomes the main language. July 17, anyone can install Agentica with npm. September 10, the Figma file is free for everyone. September 11, open license, and AI tools other than Claude. September 12, version 1.0. December 27, the new site is online.' },
+				{ title: 'Pictures replaced by code.', text: 'The old home page: nine pictures, with French words even on the English page. December 27: the same scene, in code, with no words left to translate. It follows the theme, light or dark, depending on the visitor.' },
+				{ title: 'Claude co-signed 88% of the changes.', text: '851 co-signed by Claude, 57 by me alone, 46 signed by Claude, 10 by a bot. I did not type every line. I decided which ones stay.' },
+				{ title: 'What I take away from it.', text: 'Deciding first saves time later. You have to live in your own house. A check needs checking too. Removing is a decision.' },
+				{ title: '964 changes later.', text: '18 components, 120 written decisions, 2 packages to install. agentica.design' },
+			],
+			presentationBody: 'The animated presentation tells the same story in more detail, in 17 slides, with real components you can try.',
+			presentationLabel: 'Open the presentation (new tab)',
+			presentationHref: '/agentica/presentation/',
+		},
 		governanceTitle: 'Decisions & governance',
 		governanceBody1:
 			"Every meaningful choice in Agentica is logged as a versioned Architecture Decision Record, context, alternatives considered, trade-offs, and the reasoning behind the final call. This isn't documentation after the fact; it's the mechanism that lets the system evolve without erasing its own history.",
@@ -62,6 +110,33 @@ const agenticaCopy: Partial<Record<Locale, AgenticaCopy>> = {
 		contextTitle: 'Contexte / problème',
 		contextBody:
 			"La plupart des design systems documentent ce qui a été construit. Peu préservent le pourquoi. Les équipes perdent leurs décisions dans des commentaires Figma, des fils Slack et le savoir tacite, alors les mêmes débats se répètent, la documentation devient obsolète, et le système devient dépendant de la seule personne qui se souvient du raisonnement. J'ai construit Agentica pour tester si ce problème est solvable, pas pour un client, mais comme preuve d'un modèle de gouvernance qui manque, selon moi, à la plupart des design systems d'entreprise.",
+		story: {
+			title: "Comment j'ai construit Agentica",
+			body: "L'histoire en moins de deux minutes, des premières règles, écrites en mai 2026, au nouveau site de décembre. Il n'y a pas de voix\u00a0: tout est écrit à l'écran, avec de la musique.",
+			videoSrc: `${VIDEO_BASE}/how-i-built-agentica-fr.mp4`,
+			poster: '/fr/agentica/video-poster.webp',
+			videoLabel: "Vidéo\u00a0: Comment j'ai construit Agentica (1 min 55 s, musique, sans voix)",
+			transcriptTitle: 'Lire le texte de la vidéo',
+			transcript: [
+				{ title: "Comment j'ai construit Agentica.", text: "Un système de design\u00a0: des pièces d'interface et leurs règles, pour des humains et des agents IA." },
+				{ title: 'Quatre semaines pour construire, six mois pour rendre fiable.', text: 'Un graphique, de mai à décembre. Un point\u00a0: un changement enregistré. Une colonne\u00a0: une semaine. Au 15 juin, 16 des 18 composants existaient, avec 26\u00a0% des changements.' },
+				{ title: "J'ai commencé par les règles.", text: "«\u00a0Si ce n'est pas un token, ce n'est pas une décision.\u00a0» Un token\u00a0: une valeur qui porte un nom. «\u00a0Le dernier mot est humain.\u00a0» Les agents IA proposent, une personne approuve." },
+				{ title: "Ensuite, j'ai écrit mes décisions.", text: "18 en un jour, le 28 mai. 62 au 15 juin. 120 aujourd'hui. Une page par décision\u00a0: le problème, le choix, et pourquoi." },
+				{ title: 'Chaque couleur passe par trois étapes.', text: "Le nuancier\u00a0: toutes les couleurs possibles. Le rôle\u00a0: «\u00a0couleur de l'action principale\u00a0». Les pièces\u00a0: des boutons, un interrupteur, une case à cocher. Je change une seule ligne, celle du rôle. Toutes les pièces suivent\u00a0: elles passent du teal au bleu, puis au framboise." },
+				{ title: 'Treize composants en sept jours.', text: 'Du 29 mai au 4 juin\u00a0: des icônes, des boutons, des badges, un champ de texte, un interrupteur, un tableau, un message, un lien.' },
+				{ title: "76 défauts d'accessibilité, le 6 juin.", text: "Des obstacles pour les personnes qui voient mal ou qui naviguent au clavier. 0 défaut d'accessibilité, le même jour." },
+				{ title: 'Le site a été mon premier client.', text: "Sa page d'accueil à six dates. 28 mai, le premier site, en bleu. 31 mai, le nom Agentica et ses couleurs. 12, 20 et 30 juin, trois refontes, la dernière avec un mode sombre. 27 décembre, le nouveau site, bâti autour des décisions." },
+				{ title: 'Une de mes alarmes était en panne.', text: "Un programme relit le projet et me prévient en cas d'erreur. 8 juillet, personne ne le savait\u00a0: le contrôle ne tournait plus depuis 39 jours. Depuis septembre, je teste aussi mes alarmes\u00a0: on glisse une erreur exprès, et l'alarme doit sonner." },
+				{ title: "Puis j'ai ouvert les portes.", text: "10 juillet, le projet passe à l'anglais. 17 juillet, on peut installer Agentica avec npm. 10 septembre, le fichier Figma est offert à tous. 11 septembre, licence libre, et d'autres IA que Claude. 12 septembre, version 1.0. 27 décembre, le nouveau site est en ligne." },
+				{ title: 'Des images remplacées par du code.', text: "L'ancien accueil\u00a0: neuf images, avec des mots en français même sur la page en anglais. 27 décembre\u00a0: la même scène, en code, sans aucun mot à traduire. Elle suit le thème, clair ou sombre, selon le visiteur." },
+				{ title: 'Claude a cosigné 88\u00a0% des changements.', text: "851 cosignés par Claude, 57 par moi seul, 46 signés par Claude, 10 par un automate. Je n'ai pas tapé chaque ligne. J'ai décidé lesquelles restent." },
+				{ title: "Ce que j'en retiens.", text: "Décider d'abord fait gagner du temps ensuite. Il faut habiter sa propre maison. Un contrôle se vérifie aussi. Retirer est une décision." },
+				{ title: '964 changements plus tard.', text: '18 composants, 120 décisions écrites, 2 paquets à installer. agentica.design' },
+			],
+			presentationBody: 'La présentation animée raconte la même histoire plus en détail, en 17 diapositives, avec de vrais composants à essayer.',
+			presentationLabel: 'Ouvrir la présentation (nouvel onglet)',
+			presentationHref: '/fr/agentica/presentation/',
+		},
 		governanceTitle: 'Décisions et gouvernance',
 		governanceBody1:
 			"Chaque choix significatif dans Agentica est consigné comme un Architecture Decision Record versionné, contexte, alternatives considérées, compromis, et le raisonnement derrière la décision finale. Ce n'est pas de la documentation après coup ; c'est le mécanisme qui permet au système d'évoluer sans effacer sa propre histoire.",
